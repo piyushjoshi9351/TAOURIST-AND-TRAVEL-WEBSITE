@@ -1,0 +1,132 @@
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f4;
+}
+.bg-container {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    min-height: 100vh;
+    padding-bottom: 20px;
+}
+header {
+    text-align: center;
+    padding: 3em 0;
+    background: linear-gradient(90deg, rgba(34, 205, 205, 0.9), rgba(0, 204, 255, 0.9));
+    color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-bottom-left-radius: 50% 20px;
+    border-bottom-right-radius: 50% 20px;
+}
+header h1 {
+    font-size: 3.5em;
+    margin-bottom: 0.5em;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+}
+header p {
+    font-size: 1.3em;
+    margin-top: 0;
+}
+.services-section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    padding: 40px 20px;
+    gap: 30px;
+}
+.service {
+    width: 300px;
+    background: linear-gradient(145deg, #ffffff, #f0f4f8);
+    border-radius: 20px;
+    text-align: center;
+    padding: 25px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+    transition: transform 0.4s, box-shadow 0.4s;
+    overflow: hidden;
+    position: relative;
+}
+.service-img {
+    width: 100%;
+    max-width: 300px;
+    margin: 20px 0;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.service h2 {
+    font-size: 2em;
+    margin: 10px 0;
+    color: #444;
+    font-weight: 600;
+}
+.service p {
+    font-size: 1.1em;
+    color: #666;
+    font-weight: 400;
+}
+.service-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: linear-gradient(90deg, #ff7e5f, #feb47b);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 1.2em;
+    margin-top: 15px;
+    transition: background 0.4s, transform 0.3s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+.service-btn:hover {
+    background: linear-gradient(90deg, #feb47b, #ff7e5f);
+    transform: translateY(-3px);
+}
+.service:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+.service.emergency {
+    background: linear-gradient(145deg, #fbd1d7, #f8b0b7);
+}
+
+.service.events {
+    background: linear-gradient(145deg, #d4f8d4, #b8e994);
+}
+
+.service.safety {
+    background: linear-gradient(145deg, #fff3cd, #fce5a0);
+}
+.testimonials-section {
+    background-color: #fff;
+    padding: 50px 20px;
+    text-align: center;
+    margin-top: 30px;
+}
+.testimonials-section h2 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: #444;
+    font-weight: bold;
+}
+.testimonials {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+.testimonial {
+    background: linear-gradient(145deg, #f0f8ff, #e0f7fa);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 30%;
+    text-align: center;
+}
+.testimonial p {
+    font-style: italic;
+    color: #555;
+}
+.testimonial strong {
+    font-weight: bold;
+    color: #333;
+}

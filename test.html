@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Tourist Spots</title>
+    <link rel="stylesheet" href="explore.css">
+    <style>
+        .extra-info-content {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+        }
+        .extra-info {
+            cursor: pointer;
+            color: blue;
+            text-decoration: underline;
+        }
+        .rating-stars {
+            display: flex;
+            cursor: pointer;
+        }
+        .rating-stars span {
+            font-size: 24px;
+            padding: 5px;
+        }
+        .selected {
+            color: gold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Explore Tourist Places</h1>
+        <p>Discover the top tourist destinations in India</p>
+        <select id="citySelector" onchange="loadCitySpots()">
+            <option value="">Select a City</option>
+            <option value="jaipur">Jaipur</option>
+            <option value="delhi">Delhi</option>
+            <option value="mumbai">Mumbai</option>
+            <option value="agra">Agra</option>
+            <option value="varanasi">Varanasi</option>
+            <option value="goa">Goa</option>
+        </select>
+    </header>
+    
+    <main>
+        <section id="touristSpots"></section> <!-- Dynamically populated -->
+    </main>
+
+    <script>
+        const touristSpotsData = {
+            jaipur: [
+                { name: "Amber Fort", img: "amer.jpg", rating: "⭐ 4.7", description: "A magnificent fort with intricate architecture.", info: ["Built by Maharaja Man Singh I.", "Famous for its elephant rides.", "Located on a hilltop.", "A UNESCO World Heritage site.", "Known for its beautiful mirror palace."] },
+                { name: "Hawa Mahal", img: "hawamahal.jpg", rating: "⭐ 4.6", description: "The Palace of Winds, an iconic structure.", info: ["Built in 1799 by Maharaja Sawai Pratap Singh.", "Has 953 small windows.", "The palace is a stunning example of Rajput architecture.", "Located in the heart of Jaipur.", "Famous for its honeycomb design."] }
+            ],
+            delhi: [
+                { name: "India Gate", img: "indiagate.jpg", rating: "⭐ 4.7", description: "A war memorial and a symbol of pride.", info: ["Built in 1931 to honor Indian soldiers.", "Features names of over 13,000 soldiers.", "The memorial stands 42 meters tall.", "Located in the heart of Delhi.", "It becomes illuminated at night."] },
+                { name: "Qutub Minar", img: "qutubminar.jpg", rating: "⭐ 4.6", description: "Tallest brick minaret in the world.", info: ["Built in 1193 by Qutb-ud-din Aibak.", "It stands at 72.5 meters tall.", "A UNESCO World Heritage site.", "Known for its intricate carvings and inscriptions.", "Used as a watchtower in the past."] }
+            ]
+        };
+
+        function loadCitySpots() {
+            const city = document.getElementById('citySelector').value;
+            const touristSpotsSection = document.getElementById('touristSpots');
+            touristSpotsSection.innerHTML = ''; // Clear previous spots
+
+            if (city && touristSpotsData[city]) {
+                const spots = touristSpotsData[city];
+                spots.forEach(spot => {
+                    const spotCard = document.createElement('div');
+                    spotCard.classList.add('spot-card');
+
+                    const spotImg = document.createElement('img');
+                    spotImg.src = spot.img;
+                    spotImg.alt = spot.name;
+
+                    const spotName = document.createElement('h3');
+                    spotName.textContent = spot.name;
+
+                    const spotDescription = document.createElement('p');
+                    spotDescription.textContent = spot.description;
+
+                    const spotRating = document.createElement('div');
+                    spotRating.classList.add('rating');
+                    spotRating.textContent = spot.rating;
+
+                    const ratingStars = createRatingStars(spot.name);
+
+                    const extraInfo = document.createElement('div');
+                    extraInfo.classList.add('extra-info');
+                    extraInfo.textContent = 'More Info';
+                    extraInfo.onclick = () => toggleMoreInfo(spot);
+
+                    const extraInfoContent = document.createElement('div');
+                    extraInfoContent.classList.add('extra-info-content');
+                    extraInfoContent.innerHTML = '<ul>' + spot.info.map(info => `<li>${info}</li>`).join('') + '</ul>';
+
+                    spotCard.appendChild(spotImg);
+                    spotCard.appendChild(spotName);
+                    spotCard.appendChild(spotDescription);
+                    spotCard.appendChild(spotRating);
+                    spotCard.appendChild(ratingStars);
+                    spotCard.appendChild(extraInfo);
+                    spotCard.appendChild(extraInfoContent);
+
+                    touristSpotsSection.appendChild(spotCard);
+                });
+            }
+        }
+
+        function createRatingStars(spotName) {
+            const ratingContainer = document.createElement('div');
+            ratingContainer.classList.add('rating-stars');
+
+            for (let i = 1; i <= 5; i++) {
+                const star = document.createElement('span');
+                star.textContent = '★';
+                star.classList.add('star');
+                star.onclick = () => rateSpot(spotName, i, star);
+                ratingContainer.appendChild(star);
+            }
+            return ratingContainer;
+        }
+
+        function rateSpot(spotName, rating, starElement) {
+            // Highlight the stars up to the selected rating
+            const stars = starElement.parentElement.querySelectorAll('.star');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('selected');
+                } else {
+                    star.classList.remove('selected');
+                }
+            });
+
+            // Optionally save the rating to localStorage (for temporary storage)
+            localStorage.setItem(`${spotName}-rating`, rating);
+        }
+
+        function toggleMoreInfo(spot) {
+            const extraInfoContent = event.target.nextElementSibling;  // Get the next div (extra-info-content)
+            if (extraInfoContent.style.display === 'none' || !extraInfoContent.style.display) {
+                extraInfoContent.style.display = 'block';  // Show the content
+            } else {
+                extraInfoContent.style.display = 'none';  // Hide the content
+            }
+        }
+    </script>
+</body>
+</html>

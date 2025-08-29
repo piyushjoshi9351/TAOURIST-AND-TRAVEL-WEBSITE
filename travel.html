@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel - Explore India</title>
+    <link rel="stylesheet" href="travel.css">
+</head>
+<body>
+    <header class="navbar">
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#tour-packages">Tour Packages</a></li>
+                <li><a href="#explore">Explore By City</a></li>
+                <li><a href="#services">Services</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1>Discover Incredible India</h1>
+            <p>Your adventure starts here. Explore amazing tours, experiences, and activities!</p>
+            <a href="#explore" class="btn">Explore Destinations</a>
+            <a href="#services" class="btn">Explore Services</a>
+        </div>
+    </section>
+
+    <!-- Carousel Section -->
+    <div class="carousel-container">
+        <div class="carousel">
+            <div class="carousel-slide">
+                <img src="tokyo.jpg" alt="Slide 1">
+            </div>
+            <div class="carousel-slide">
+                <img src="tajmahal.jpg" alt="Slide 2">
+            </div>
+            <div class="carousel-slide">
+                <img src="lotustemple.jpg" alt="Slide 3">
+            </div>
+            <div class="carousel-slide">
+                <img src="gatewayofinida.jpg" alt="Slide 4">
+            </div>
+            <div class="carousel-slide">
+                <img src="hawamahal.jpg" alt="Slide 5">
+            </div>
+            <div class="carousel-slide">
+                <img src="agrafort.jpg" alt="Slide 6">
+            </div>
+        </div>
+        <button class="prev" onclick="moveSlide(-1)">&#10094;</button>
+        <button class="next" onclick="moveSlide(1)">&#10095;</button>
+    </div>
+
+    <section class="tour-packages" id="tour-packages">
+        <h2>Featured Tour Packages</h2>
+        <div class="tour-grid">
+            <div class="tour-card">
+                <img src="asia.webp" alt="Rajasthan Tour">
+                <div class="tour-info">
+                    <h3>Royal Rajasthan Tour</h3>
+                    <p>Experience the grandeur of Rajasthan’s palaces and deserts.</p>
+                    <a href="services.html" class="btn">Book Now</a>
+                </div>
+            </div>
+            <div class="tour-card">
+                <img src="maharashtra.jpg" alt="Kerala Tour">
+                <div class="tour-info">
+                    <h3>Kerala Backwaters</h3>
+                    <p>Relax in the serene beauty of Kerala’s backwaters.</p>
+                    <a href="services.html" class="btn">Book Now</a>
+                </div>
+            </div>
+            <div class="tour-card">
+                <img src="world.jpeg" alt="Goa Tour">
+                <div class="tour-info">
+                    <h3>Goa Beach Adventure</h3>
+                    <p>Enjoy beaches, water sports, and vibrant nightlife.</p>
+                    <a href="services.html" class="btn">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="explore-cities" id="explore">
+        <h2>Explore By City</h2>
+        <div class="city-links">
+            <a href="explore.html?city=delhi" class="city-link">Delhi</a>
+            <a href="explore.html?city=mumbai" class="city-link">Mumbai</a>
+            <a href="explore.html?city=goa" class="city-link">Goa</a>
+            <a href="explore.html?city=jaipur" class="city-link">Jaipur</a>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <h2>Our Services</h2>
+        <div class="service-card">
+            <h3>Hotel Booking</h3>
+            <p>Book the best hotels for your stay in India.</p>
+            <a href="services.html" class="btn">Book Now</a>
+        </div>
+        <div class="service-card">
+            <h3>Bus Tickets</h3>
+            <p>Book bus tickets for your travel across India.</p>
+            <a href="services.html" class="btn">Book Now</a>
+        </div>
+        <div class="service-card">
+            <h3>Guided Tours</h3>
+            <p>Explore India with our expert tour guides.</p>
+            <a href="services.html" class="btn">Book Now</a>
+        </div>
+    </section>
+
+    <script src="travel.js"></script>
+    <script src="main.js" defer></script>
+</body>
+</html>

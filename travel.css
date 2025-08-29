@@ -1,0 +1,289 @@
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+    line-height: 1.6;
+}
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+.nav-menu {
+    display: flex;
+    justify-content: center;
+    padding: 15px;
+    list-style-type: none;
+    margin: 0;
+    background-color: #ff9f00;
+}
+.nav-menu li {
+    margin: 0 20px;
+}
+.nav-menu a {
+    text-decoration: none;
+    font-size: 1.2rem;
+    color: #fff;
+    font-weight: bold;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+.nav-menu a:hover {
+    color: #ff8000;
+    transform: scale(1.1);
+}
+.hero {
+    background-image: url('hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    text-align: center;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+    position: relative;
+    margin-bottom: 20px;
+}
+.hero:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+}
+.hero h1 {
+    font-size: 4rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+}
+.hero p {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+.hero .btn {
+    background-color: #ff9f00;
+    color: white;
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    margin: 10px;
+    transition: all 0.3s ease;
+}
+.hero .btn:hover {
+    background-color: #ff8000;
+    transform: scale(1.1);
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    margin: auto;
+    overflow: hidden;
+    
+}
+
+.carousel {
+    display: flex;
+    transition: transform 0.3s ease-in-out;
+}
+
+.carousel-slide {
+    min-width: 50%;
+    transition: transform 0.3s ease;
+}
+
+.carousel-slide img {
+    width: 50%;
+    height: auto;
+    display: block;
+}
+
+button {
+    position: absolute;
+    top: 50%;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 24px;
+}
+
+.prev {
+    left: 10px;
+    transform: translateY(-50%);
+}
+
+.next {
+    right: 10px;
+    transform: translateY(-50%);
+}
+
+button:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+.prev-btn {
+    left: 10px;
+}
+.next-btn {
+    right: 10px;
+}
+.carousel-btn:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+.tour-packages {
+    background-color: #ffffff;
+    padding: 50px 20px;
+    text-align: center;
+    background-color: #f2f2f2;
+}
+.tour-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.tour-card {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    background-color: #fffcf5;
+}
+.tour-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+.tour-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+.tour-info h3 {
+    font-size: 1.5rem;
+    margin: 15px 0;
+    color: #333;
+}
+.tour-info p {
+    font-size: 1rem;
+    color: #666;
+}
+.explore-cities {
+    text-align: center;
+    padding: 50px 20px;
+    background-color: #ff9f00;
+}
+.city-link {
+    font-size: 1.5rem;
+    margin: 10px 20px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+.city-link:hover {
+    color: #ff8000;
+    transform: scale(1.1);
+}
+.services {
+    background-color: #ffffff;
+    padding: 50px 20px;
+    text-align: center;
+    background-color: #f2f2f2;
+}
+.service-card {
+    margin-bottom: 30px;
+    
+}
+.service-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    color: #333;
+}
+.service-card p {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 10px;
+}
+.service-card .btn {
+    background-color: #ff9f00;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-bottom: 10px;
+}
+.service-card .btn:hover {
+    background-color: #ff8000;
+    transform: scale(1.1);
+    
+}
+/* Basic Carousel Styling */
+.carousel-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    margin: auto;
+    overflow: hidden;
+}
+
+.carousel {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    box-sizing: border-box;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: auto;
+}
+
+/* Navigation Buttons */
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    transform: translateY(-50%);
+    z-index: 100;
+}
+
+.prev {
+    left: 10px;
+}
+
+.next {
+    right: 10px;
+}
+

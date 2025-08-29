@@ -1,0 +1,222 @@
+body {
+    font-family: 'Helvetica Neue', sans-serif;
+    background: linear-gradient(135deg, #f0f4f8, #d9e4f5); 
+    margin: 0;
+    padding: 0;
+    color: #333;
+    overflow-x: hidden;
+}
+header {
+    background-color: #0d47a1; 
+    color: white;
+    padding: 70px 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    margin-bottom: 40px;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 1.5s ease-out;
+}
+header h1 {
+    font-size: 3.6em;
+    margin: 0;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+}
+header p {
+    margin-top: 15px;
+    font-size: 1.5em;
+    font-weight: 300;
+    color: #d1e5f2;
+    animation: fadeIn 2s ease-out 0.5s;
+}
+select {
+    padding: 16px;
+    font-size: 18px;
+    margin-top: 30px;
+    border-radius: 10px;
+    border: 1px solid #0288d1;
+    background-color: #ffffff;
+    width: 80%;
+    max-width: 350px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    outline: none;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+select:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+#touristSpots {
+    margin: 50px auto;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    animation: fadeIn 2s ease-out;
+    padding: 20px;
+}
+.spot-card {
+    background-color: #ffffff;
+    border-radius: 20px;
+    width: 300px;
+    padding: 20px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    border: 1px solid #e0e0e0;
+    margin-bottom: 20px;
+}
+.spot-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    background-color: #eaf1f6;
+}
+.spot-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+.spot-card img:hover {
+    transform: scale(1.05);
+}
+.spot-card h3 {
+    margin-top: 18px;
+    font-size: 1.8em;
+    color: #2c3e50;
+    font-weight: 600;
+}
+.spot-card p {
+    font-size: 1.1em;
+    color: #7f8c8d;
+    margin-top: 10px;
+    line-height: 1.6;
+}
+.rating {
+    margin-top: 15px;
+    font-size: 1.5em;
+    color: #ff9800;
+}
+.rating-stars {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    font-size: 2.5em;
+    transition: color 0.3s ease;
+}
+.rating-stars span {
+    padding: 0 5px;
+    color: #bbb;
+}
+.rating-stars span.selected {
+    color: gold;
+}
+.extra-info {
+    margin-top: 18px;
+    font-size: 1.1em;
+    color: #0277bd;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+.extra-info:hover {
+    color: #01579b;
+    text-decoration: underline;
+}
+.extra-info-content {
+    display: none;
+    margin-top: 12px;
+    padding: 10px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+}
+.default-message {
+    text-align: center;
+    padding: 30px;
+    color: #ffffff;
+    font-size: 22px;
+    background-color: #8e24aa;
+    border-radius: 15px;
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
+    margin-top: 40px;
+    width: 75%;
+    margin-left: auto;
+    margin-right: auto;
+    animation: fadeIn 2s ease-out 1s;
+}
+.default-message h2 {
+    font-size: 2.6em;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+.default-message p {
+    font-size: 1.3em;
+    margin-bottom: 12px;
+}
+.feature-box {
+    padding: 30px;
+    text-align: center;
+    color: #2c3e50;
+    background-color: #f0f4f8;
+    margin: 40px;
+    border-radius: 18px;
+    border: 3px solid #0288d1;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeIn 3s ease-out 1s;
+}
+.feature-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+.feature-box h3 {
+    font-size: 2.2em;
+    margin-bottom: 20px;
+    color: #0288d1;
+}
+.feature-box p {
+    font-size: 1.2em;
+    line-height: 1.6;
+    color: #455a64;
+}
+@media (max-width: 768px) {
+    header {
+        padding: 50px 20px;
+    }
+    header h1 {
+        font-size: 3em;
+    }
+    #touristSpots {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .spot-card {
+        width: 90%;
+    }
+    .feature-box {
+        margin: 20px;
+    }
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+@media (max-width: 768px) {
+    #touristSpots {
+        padding: 10px;
+    }
+}
+

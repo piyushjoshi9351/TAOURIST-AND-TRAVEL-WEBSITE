@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Tourist Spots</title>
+    <link rel="stylesheet" href="explore.css">
+  </head>
+<body>
+    <header>
+        <h1>Explore Tourist Places</h1>
+        <p>Discover the top tourist destinations in India</p>
+        <select id="citySelector" onchange="loadCitySpots()">
+            <option value="">Select a City</option>
+            <option value="jaipur">Jaipur</option>
+            <option value="delhi">Delhi</option>
+            <option value="mumbai">Mumbai</option>
+            <option value="agra">Agra</option>
+            <option value="varanasi">Varanasi</option>
+            <option value="goa">Goa</option>
+        </select>
+    </header>
+    <main>
+        <script src="main.js"></script>
+        <section id="touristSpots">
+            <div class="default-message">
+                <h2>Welcome to the Explore Page!</h2>
+                <p>Discover the top tourist destinations across India.</p>
+                <p>Select a city from the dropdown above to start exploring. Each city offers a variety of cultural, historical, and natural attractions.</p>
+            </div>
+            <div class="feature-box">
+                <h3>Explore India's Rich Heritage</h3>
+                <p>Explore some of the most iconic landmarks in India. Whether you are looking for history, adventure, or cultural experiences, we have something for everyone. Choose a city and start your journey today!</p>
+            </div>
+            <div class="feature-box">
+                <h3>How to Use This Page</h3>
+                <p>Select a city from the dropdown to see a list of must-visit tourist spots. For each spot, you can view images, descriptions, and ratings to help plan your trip. Click on "More Info" to get additional details about each location!</p>
+            </div>
+            <div class="feature-box">
+                <h3>Popular Tourist Spots</h3>
+                <p>While you wait for your city selection, here are some of the most popular tourist spots in India:</p>
+                <ul>
+                    <li><strong>Taj Mahal (Agra)</strong> - A symbol of love and one of the Seven Wonders of the World.</li>
+                    <li><strong>Amber Fort (Jaipur)</strong> - A magnificent fort with intricate architecture.</li>
+                    <li><strong>India Gate (Delhi)</strong> - A war memorial and a symbol of national pride.</li>
+                    <li><strong>Gateway of India (Mumbai)</strong> - A grand arch monument built during the British era.</li>
+                    <li><strong>Baga Beach (Goa)</strong> - Famous for its nightlife and water sports.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+    <script>
+        const touristSpotsData = {
+            jaipur: [
+                { name: "Amber Fort", img: "amer.jpg", rating: "⭐ 4.7", description: "A magnificent fort with intricate architecture.", info: ["Built by Maharaja Man Singh I.", "Famous for its elephant rides.", "Located on a hilltop.", "A UNESCO World Heritage site.", "Known for its beautiful mirror palace."] },
+                { name: "Hawa Mahal", img: "hawamahal.jpg", rating: "⭐ 4.6", description: "The Palace of Winds, an iconic structure.", info: ["Built in 1799 by Maharaja Sawai Pratap Singh.", "Has 953 small windows.", "The palace is a stunning example of Rajput architecture.", "Located in the heart of Jaipur.", "Famous for its honeycomb design."] },
+                { name: "City Palace", img: "citypalace.jpg", rating: "⭐ 4.8", description: "A beautiful blend of Mughal and Rajput architecture.", info: ["Built by Maharaja Sawai Jai Singh II.", "It houses several museums and courtyards.", "Known for its ornate gates and intricate designs.", "Home to the royal family of Jaipur.", "Hosts cultural events and festivals."] },
+                { name: "Jantar Mantar", img: "jantarmantar.jpg", rating: "⭐ 4.5", description: "A collection of astronomical instruments.", info: ["Built in 1734 by Maharaja Jai Singh II.", "It has 19 instruments for astronomical observations.", "A UNESCO World Heritage site.", "The largest stone sundial is located here.", "Used by astronomers for precise calculations."] }
+            ],
+            delhi: [
+                { name: "India Gate", img: "indiagate.jpg", rating: "⭐ 4.7", description: "A war memorial and a symbol of pride.", info: ["Built in 1931 to honor Indian soldiers.", "Features names of over 13,000 soldiers.", "The memorial stands 42 meters tall.", "Located in the heart of Delhi.", "It becomes illuminated at night."] },
+                { name: "Qutub Minar", img: "qutubminar.jpg", rating: "⭐ 4.6", description: "Tallest brick minaret in the world.", info: ["Built in 1193 by Qutb-ud-din Aibak.", "It stands at 72.5 meters tall.", "A UNESCO World Heritage site.", "Known for its intricate carvings and inscriptions.", "Used as a watchtower in the past."] },
+                { name: "Red Fort", img: "redfort.jpg", rating: "⭐ 4.9", description: "Historic fort and UNESCO World Heritage site.", info: ["Built by Emperor Shah Jahan.", "Once the residence of Mughal emperors.", "Famous for its red sandstone walls.", "Located beside the Yamuna River.", "A hub of culture and history."] },
+                { name: "Lotus Temple", img: "lotustemple.jpg", rating: "⭐ 4.8", description: "A Bahá'í House of Worship notable for its flower-like shape.", info: ["Opened in 1986.", "Open to all religions for prayer and meditation.", "Shaped like a lotus flower.", "A symbol of peace and unity.", "Its unique architecture is recognized worldwide."] }
+            ],
+            mumbai: [
+                { name: "Gateway of India", img: "gatewayofinida.jpg", rating: "⭐ 4.7", description: "An arch-monument built in the early 20th century.", info: ["Built in 1911 for the visit of King George V.", "Standing at 26 meters tall.", "It overlooks the Arabian Sea.", "A famous symbol of Mumbai.", "Hosts various cultural events."] },
+                { name: "Marine Drive", img: "marinedrive.jpg", rating: "⭐ 4.6", description: "A scenic coastal road in Mumbai.", info: ["Known as the 'Queen's Necklace' at night.", "Stretches for 3.6 km along the Arabian Sea.", "A favorite spot for evening walks.", "A hub for locals and tourists alike.", "Great for watching sunsets."] },
+                { name: "Elephanta Caves", img: "elephantacave.jpg", rating: "⭐ 4.8", description: "A UNESCO World Heritage site known for ancient rock-cut caves.", info: ["Located on Elephanta Island.", "Contains carvings of Hindu gods.", "The main cave has a 20-foot statue of Lord Shiva.", "Accessible by ferry from Gateway of India.", "Caves date back to the 6th century."] },
+                { name: "Chhatrapati Shivaji Maharaj Terminus", img: "shivaji.jpg", rating: "⭐ 4.9", description: "A historic railway station with Victorian Gothic architecture.", info: ["Built in 1887.", "A UNESCO World Heritage site.", "Known for its grand design and details.", "One of the busiest stations in India.", "A major symbol of Mumbai's heritage."] }
+            ],
+            agra: [
+                { name: "Taj Mahal", img: "tajmahal.jpg", rating: "⭐ 4.9", description: "A symbol of love and one of the Seven Wonders of the World.", info: ["Built by Shah Jahan for his wife Mumtaz Mahal.", "Constructed entirely from white marble.", "It took over 22 years to complete.", "A UNESCO World Heritage site.", "Attracts millions of tourists annually."] },
+                { name: "Agra Fort", img: "agrafort.jpg", rating: "⭐ 4.8", description: "A historic fort and UNESCO World Heritage site.", info: ["Built by Emperor Akbar in 1565.", "A blend of Mughal and Persian architecture.", "Served as the main residence for the Mughal emperors.", "Houses several beautiful gardens and mosques.", "Located near the Taj Mahal."] },
+                { name: "Fatehpur Sikri", img: "FatehputSikiri.jpg", rating: "⭐ 4.7", description: "An abandoned city built by Emperor Akbar.", info: ["Founded in 1571.", "Known for its beautiful Mughal architecture.", "Home to the grand Buland Darwaza.", "Was abandoned due to water shortage.", "A UNESCO World Heritage site."] },
+                { name: "Mehtab Bagh", img: "mehtabbaghagra.jpg", rating: "⭐ 4.6", description: "A garden offering a beautiful view of the Taj Mahal.", info: ["Constructed by Emperor Babur in the 16th century.", "Located across the Yamuna River from the Taj Mahal.", "Perfect for photography and peaceful walks.", "Known for its symmetrical design.", "Best visited during sunrise or sunset."] }
+            ],
+            varanasi: [
+                { name: "Kashi Vishwanath Temple", img: "kashitemple.jpg", rating: "⭐ 4.8", description: "One of the most famous Hindu temples dedicated to Lord Shiva.", info: ["Located in Varanasi's old city.", "One of the 12 Jyotirlingas in India.", "A sacred site for Hindu devotees.", "Built in the 18th century.", "Its narrow lanes lead to the Ganges River."] },
+                { name: "Dashashwamedh Ghat", img: "DashashwamedhGhat.jpg", rating: "⭐ 4.7", description: "A main ghat famous for Ganga Aarti.", info: ["Known for the grand evening Ganga Aarti.", "Located near the Kashi Vishwanath Temple.", "A holy site for Hindus.", "Offers boat rides along the Ganges.", "Great for watching spiritual rituals."] },
+                { name: "Sarnath", img: "sarnath.jpg", rating: "⭐ 4.6", description: "A Buddhist site where Lord Buddha gave his first sermo", info: ["Located 13 km from Varanasi.", "A UNESCO World Heritage site.", "Known for its ruins and ancient monasteries.", "The Dhamek Stupa marks the spot of Buddha's first sermon.", "Sarnath is a center of Buddhist learning."] },
+                { name: "Manikarnika Ghat", img: "Manikarnika-Ghat-varanasi.jpg", rating: "⭐ 4.5", description: "A sacred ghat known for religious rituals..", info: ["One of the oldest and holiest ghats in Varanasi.", "It is primarily known for cremation rituals.", "It offers a spiritual experience with views of the Ganges River.", "It is believed to grant salvation to those who are cremated here.", "The ghat is bustling with pilgrims, priests, and visitors."] }
+            ],
+            goa: [
+                { name: "Baga Beach", img: "baga-sea-beach.jpg", rating: "⭐ 4.7", description: "A popular beach for water sports and nightlife.", info: ["Known for its vibrant nightlife.", "Popular for water sports activities like parasailing.", "Has a variety of shacks and restaurants.", "The beach is easily accessible from major towns in Goa.", "Offers beautiful sunset views."] },
+                { name: "Dudhsagar Falls", img: "waterfall.jpg", rating: "⭐ 4.8", description: "A majestic waterfall located in the Western Ghats.", info: ["The name means 'sea of milk' in Hindi.", "One of the tallest waterfalls in India.", "The falls are located on the border of Goa and Karnataka.", "A popular trekking destination.", "Best visited during the monsoon season."] },
+                { name: "Fort Aguada", img: "Aguada-Fort_600.jpg ", rating: "⭐ 4.6", description: "A 17th-century Portuguese fort overlooking the Arabian Sea.", info: ["Built by the Portuguese in 1612.", "Used as a strategic location for defense.", "Contains a lighthouse and prison cells.", "Offers panoramic views of the sea.", "The fort is well-preserved and open to tourists."] },
+                { name: "Calangute Beach", img: "Calangute Beach.jpg", rating: "⭐ 4.5", description: "A long stretch of sandy beach known for its lively atmosphere.", info: ["Known as the 'Queen of Beaches.'", "Popular for sunbathing and beach games.", "Has a number of restaurants and shops.", "Great for family and group picnics.", "Famous for its annual Carnival celebrations."] }
+            ]
+        };
+        function loadCitySpots() {
+            const city = document.getElementById('citySelector').value;
+            const touristSpotsSection = document.getElementById('touristSpots');
+            touristSpotsSection.innerHTML = ''; 
+            if (city && touristSpotsData[city]) {
+                const spots = touristSpotsData[city];
+                spots.forEach(spot => {
+                    const spotCard = document.createElement('div');
+                    spotCard.classList.add('spot-card');
+                    const spotImg = document.createElement('img');
+                    spotImg.src = spot.img;
+                    spotImg.alt = spot.name;
+                    const spotName = document.createElement('h3');
+                    spotName.textContent = spot.name;
+                    const spotDescription = document.createElement('p');
+                    spotDescription.textContent = spot.description;
+                    const spotRating = document.createElement('div');
+                    spotRating.classList.add('rating');
+                    spotRating.textContent = spot.rating;
+                    const ratingStars = createRatingStars(spot.name);
+                    const extraInfo = document.createElement('div');
+                    extraInfo.classList.add('extra-info');
+                    extraInfo.textContent = 'More Info';
+                    extraInfo.onclick = () => toggleMoreInfo(spot);
+                    const extraInfoContent = document.createElement('div');
+                    extraInfoContent.classList.add('extra-info-content');
+                    extraInfoContent.innerHTML = '<ul>' + spot.info.map(info => `<li>${info}</li>`).join('') + '</ul>';
+                    spotCard.appendChild(spotImg);
+                    spotCard.appendChild(spotName);
+                    spotCard.appendChild(spotDescription);
+                    spotCard.appendChild(spotRating);
+                    spotCard.appendChild(ratingStars);
+                    spotCard.appendChild(extraInfo);
+                    spotCard.appendChild(extraInfoContent);
+                    touristSpotsSection.appendChild(spotCard);
+                });
+            }
+        }
+        function createRatingStars(spotName) {
+            const ratingContainer = document.createElement('div');
+            ratingContainer.classList.add('rating-stars');
+
+            for (let i = 1; i <= 5; i++) {
+                const star = document.createElement('span');
+                star.textContent = '★';
+                star.classList.add('star');
+                star.onclick = () => rateSpot(spotName, i, star);
+                ratingContainer.appendChild(star);
+            }
+            return ratingContainer;
+        }
+        function rateSpot(spotName, rating, starElement) {
+            const stars = starElement.parentElement.querySelectorAll('.star');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('selected');
+                } else {
+                    star.classList.remove('selected');
+                }
+            });
+            localStorage.setItem(`${spotName}-rating`, rating);
+        }
+        function toggleMoreInfo(spot) {
+            const extraInfoContent = event.target.nextElementSibling;
+            if (extraInfoContent.style.display === 'none' || !extraInfoContent.style.display) {
+                extraInfoContent.style.display = 'block';
+            } else {
+                extraInfoContent.style.display = 'none';
+            }
+        }
+    </script>
+    <script src="main.js" defer></script>
+
+</body>
+</html>
+
